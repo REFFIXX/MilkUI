@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="media/banner.svg" width="100%" alt="MilkUI. Complete UI for OpenWRT - Smooth, Milky and Amazing. Coming Soon.">
+  <img src="media/banner.svg" width="100%" alt="MilkUI. Complete UI for OpenWRT - Smooth, Milky and Amazing. Now in beta.">
 </p>
 
 <p align="center">
@@ -8,13 +8,13 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/status-Coming%20Soon%E2%84%A2-ffd866?style=flat-square&labelColor=2d2a2e" alt="Coming Soon">
+  <a href="https://github.com/REFFIXX/MilkUI/releases"><img src="https://img.shields.io/github/v/release/REFFIXX/MilkUI?include_prereleases&label=beta&color=ffd866&style=flat-square&labelColor=2d2a2e" alt="The newest beta"></a>
   <a href="https://openwrt.org"><img src="https://img.shields.io/badge/for-OpenWrt-78dce8?style=flat-square&labelColor=2d2a2e" alt="For OpenWrt"></a>
   <a href="https://milkflint.dk/demo4/"><img src="https://img.shields.io/badge/taste%20it-live%20demo-a9dc76?style=flat-square&labelColor=2d2a2e" alt="Live demo"></a>
   <a href="https://milkflint.dk"><img src="https://img.shields.io/badge/website-milkflint.dk-ab9df2?style=flat-square&labelColor=2d2a2e" alt="milkflint.dk"></a>
 </p>
 
-<h2><img src="https://img.shields.io/badge/%E2%97%8F-ff6188?style=flat-square" alt=""> Coming Soon™</h2>
+<h2><img src="https://img.shields.io/badge/%E2%97%8F-ff6188?style=flat-square" alt=""> The first glass is served</h2>
 
 It started on two routers: **[MilkFlint4](https://github.com/REFFIXX/MilkFlint4)** for the Flint 4 and **[MilkFlint2](https://github.com/REFFIXX/MilkFlint2)** for the Flint 2. Then somebody on Discord said it out loud:
 
@@ -22,7 +22,36 @@ It started on two routers: **[MilkFlint4](https://github.com/REFFIXX/MilkFlint4)
 >
 > Mate you'll change the game if you can nail it and make it universal
 
-Challenge accepted. **MilkUI** takes the UI out of the firmware, so that it can run on the router you already have.
+Challenge accepted. **MilkUI** takes the UI out of the firmware, so that it runs on the router you already have.
+
+<h2><img src="https://img.shields.io/badge/%E2%97%8F-ff6188?style=flat-square" alt=""> Install</h2>
+
+> [!NOTE]
+> This is a **beta**. Make a backup of your router first (LuCI: **System → Backup**).
+
+Log in to your router with SSH, and run this line:
+
+```sh
+sh -c "$(wget -qO- https://raw.githubusercontent.com/REFFIXX/MilkUI/apk/install.sh)"
+```
+
+It looks at your router first. When it does not fit, it says why and changes nothing. Then it asks how you want it:
+
+| | The address of the router opens | LuCI |
+|---|---|---|
+| **1. Replace LuCI** (suggested) | MilkUI | stays on the router, and opens under **LuCI Access** |
+| **2. Next to LuCI** | LuCI, as now | as it is. MilkUI is at `/milkui/` |
+
+**You need** OpenWrt **25.12 or newer**, 128 MB of memory, and about 3 MB of room. Routers with an old `swconfig` switch, and the firmware of GL.iNet, ASUS, and others, do not fit.
+
+<details>
+<summary><b>Update, OpenWrt upgrades, and how to remove it</b></summary>
+
+- **Update:** `apk update && apk upgrade milkui`
+- **After an upgrade of OpenWrt** with your settings kept, MilkUI installs itself again as soon as there is internet. Until then you have LuCI.
+- **Remove:** `apk del milkui`. LuCI is the start page again. Your settings of MilkUI stay in `/etc/config/milkui`, in case you come back.
+
+</details>
 
 <table>
   <tr>
@@ -33,7 +62,7 @@ Challenge accepted. **MilkUI** takes the UI out of the firmware, so that it can 
 
 <p align="center"><sub>This is MilkFlint4, where it all comes from. <b><a href="https://milkflint.dk/demo4/">▶ Click around in the live demo</a></b>, no router needed.</sub></p>
 
-<h2><img src="https://img.shields.io/badge/%E2%97%8F-fc9867?style=flat-square" alt=""> What we want to bring to every router</h2>
+<h2><img src="https://img.shields.io/badge/%E2%97%8F-fc9867?style=flat-square" alt=""> What it brings to your router</h2>
 
 <table>
   <tr>
@@ -82,17 +111,17 @@ Challenge accepted. **MilkUI** takes the UI out of the firmware, so that it can 
 
 - [x] 🧪 Prove it on one router: **[MilkFlint4](https://github.com/REFFIXX/MilkFlint4)**
 - [x] 👯 Prove it can move to another: **[MilkFlint2](https://github.com/REFFIXX/MilkFlint2)**
-- [ ] 🔍 Teach the UI to find out what a router can do
-- [ ] 📦 Turn it into a package
-- [ ] 🤝 First testers, with all kinds of routers
+- [x] 🔍 Teach the UI to find out what a router can do
+- [x] 📦 Turn it into a package
+- [ ] 🤝 First testers, with all kinds of routers **← we are here**
 - [ ] 🥛 Milk for everyone
 
-There is nothing to install yet, and no date. It comes when it is smooth.
+The source code is in [MilkFlint4](https://github.com/REFFIXX/MilkFlint4), so that a fix there is a fix here too.
 
 <h2><img src="https://img.shields.io/badge/%E2%97%8F-a9dc76?style=flat-square" alt=""> Want to help?</h2>
 
-- ⭐ **Star the repo** to hear when the milk is served.
-- 💬 **[Open an issue](https://github.com/REFFIXX/MilkUI/issues)** and tell us which router you have, and which page you would miss the most.
+- ⭐ **Star the repo**, so that more people find it.
+- 💬 **[Open an issue](https://github.com/REFFIXX/MilkUI/issues)** and tell us which router you have, what works, and what does not.
 - 🧈 Have a Flint 2 or Flint 4? You can have the whole thing **today**: [MilkFlint2](https://github.com/REFFIXX/MilkFlint2) · [MilkFlint4](https://github.com/REFFIXX/MilkFlint4)
 
 <br>
