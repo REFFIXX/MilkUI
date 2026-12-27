@@ -41,6 +41,8 @@ Replace the placeholders with the actual owner, issue number, or issue body file
 
 Use GitHub's existing **Bug**, **Feature**, and **Task** types. The `future-idea` label marks an uncommitted Feature and can be used in a saved view. Use **Release** for version coordination once the account owner enables it. Until then use **Task** for the release issue. Keep one primary routing label by default. A selected feature can also carry `board:release` while it still belongs on Planning. Add a milestone when a maintainer agrees on the target version. Parent links do not route children. Give each child its own appropriate label.
 
+Use `blocked` when progress depends on something outside the current work. Name that dependency and what would unblock it. Use `needs-decision` when a maintainer needs to choose a way forward. State the question and viable options. Both labels appear in the Project’s **Needs attention** view. Remove the label when the dependency clears or the decision is recorded. Keep the issue status current as well.
+
 ## Set up and verify Projects
 
 - Create the three routing labels on this repository, then enable one native auto-add rule per board, scoped to this repository. Match open issues carrying that board's routing label. Set matching filtered views. Public issue forms apply the triage label once it exists.
