@@ -47,7 +47,8 @@ It looks at your router first. When it does not fit, it says why and changes not
 <details>
 <summary><b>Update, OpenWrt upgrades, and how to remove it</b></summary>
 
-- **Update:** `apk update && apk upgrade milkui`
+- **Update:** **System → Upgrade** in MilkUI. From an older beta: `apk update && apk add -u milkui`
+- **Upgrade OpenWrt:** the same page gets you the new version with your own packages in it.
 - **After an upgrade of OpenWrt** with your settings kept, MilkUI installs itself again as soon as there is internet. Until then you have LuCI.
 - **Remove:** `apk del milkui`. LuCI is the start page again. Your settings of MilkUI stay in `/etc/config/milkui`, in case you come back.
 
@@ -78,7 +79,7 @@ It looks at your router first. When it does not fit, it says why and changes not
   <tr>
     <td valign="top">
       <p><b>🛟 You can't lock yourself out</b><br>
-      A change that cuts you off goes back by itself. Try things. Break things. It's fine.</p>
+      A change that cuts you off goes back by itself. <b>Try it</b> makes a change live for five minutes, and it stays only if you keep it.</p>
     </td>
     <td valign="top">
       <p><b>📶 Wi-Fi that makes sense</b><br>
@@ -93,6 +94,16 @@ It looks at your router first. When it does not fit, it says why and changes not
     <td valign="top">
       <p><b>🔒 Privacy without a manual</b><br>
       VPN, ad blocking, and secure DNS, set up from pages a human can read.</p>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <p><b>⬆️ A new OpenWrt, with your packages</b><br>
+      One button makes an image with everything you have installed. Your settings stay, and MilkUI comes back by itself.</p>
+    </td>
+    <td valign="top">
+      <p><b>🧩 Install from the page</b><br>
+      AdGuard Home, banIP, Tailscale, Smart Queue, and more: missing on your router? Its page installs it for you.</p>
     </td>
   </tr>
   <tr>
