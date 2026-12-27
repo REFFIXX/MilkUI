@@ -1,8 +1,8 @@
 # Maintainer workflow
 
-This workflow applies to agents implementing work for a repository maintainer. It also describes how maintainers can triage and plan manually. Public contributors, read-only review, and proposal-only requests have no issue-creation requirement. Posting, assignment, and board changes should stay within the authority granted by the directing maintainer.
+This workflow applies to everyone with write access to this repository, and to each agent that implements work for them. [AGENTS.md](../AGENTS.md) shows how an agent finds out if it applies. It also describes how maintainers can triage and plan manually. Outside contributors follow [CONTRIBUTING.md](../CONTRIBUTING.md).
 
-This repository distributes the MilkUI beta. The package builder and shared implementation currently live in [MilkFlint4](https://github.com/REFFIXX/MilkFlint4/tree/main/milkflint/milkui). Keep user reports here. Link implementation work in that repo when it needs a code change there.
+This repository distributes the MilkUI beta. The source code, package builder, and tests are in [MilkFlint4](https://github.com/REFFIXX/MilkFlint4/tree/main/milkflint/milkui). Keep user reports here. When a report needs a code change, open or reuse an implementation issue in MilkFlint4 and link the two issues. That issue follows the [MilkFlint4 workflow](https://github.com/REFFIXX/MilkFlint4/blob/main/docs/MAINTAINER-WORKFLOW.md) and its boards. Close the report here when a published version has the fix.
 
 Boards are [Bug tracker](https://github.com/users/REFFIXX/projects/9), [Team planning](https://github.com/users/REFFIXX/projects/7), and [Release](https://github.com/users/REFFIXX/projects/8).
 
@@ -15,14 +15,30 @@ GitHub Issues hold enough context for another maintainer or agent to understand 
 Prefer [`gh issue`](https://cli.github.com/manual/gh_issue) for issues and [`gh project`](https://cli.github.com/manual/gh_project) for checking board placement. GitHub's web interface or another authorized integration can maintain the same records. Before writing with `gh`, check the active login with `gh auth status --hostname github.com`. If it lacks the Projects scope, suggest `gh auth refresh --hostname github.com --scopes project` to the human. If `gh` is missing, suggest [installing GitHub CLI](https://cli.github.com/) and mention the `project` scope. If access is unavailable, give the maintainer the issue text, suggested owner, and routing details so the work can still be recorded.
 
 ```sh
+# Find work that exists
+gh issue list --repo REFFIXX/MilkUI --state all --search "WORDS"
 gh issue list --repo REFFIXX/MilkUI --assignee MAINTAINER_LOGIN
-gh issue view ISSUE_NUMBER --repo REFFIXX/MilkUI
+
+# Create an issue. Add --parent PARENT_NUMBER for a sub-issue.
 gh issue create --repo REFFIXX/MilkUI --type Task --label board:planning \
   --assignee MAINTAINER_LOGIN --title "Actionable task title" --body-file ISSUE_BODY
-gh project item-list 7 --owner REFFIXX --format json
+
+# Set the status. Boards: 9 bugs, 7 planning, 8 release.
+gh project item-edit 7 --owner REFFIXX --field Status --value "In progress" \
+  --url https://github.com/REFFIXX/MilkUI/issues/ISSUE_NUMBER
+
+# Open the PR. The body has "Fixes #N" or "Part of #N".
+gh pr create --repo REFFIXX/MilkUI --assignee MAINTAINER_LOGIN \
+  --title "PR title" --body-file PR_BODY
+
+# Verify the record
+gh issue view ISSUE_NUMBER --repo REFFIXX/MilkUI \
+  --json assignees,labels,state,closedByPullRequestsReferences
+gh project item-list 7 --owner REFFIXX --limit 500 --format json \
+  --jq '.items[] | select(.content.number == ISSUE_NUMBER) | .status'
 ```
 
-Replace the placeholders with the actual owner, issue number, or issue body file. For a native sub-issue, create and label the child, get its numeric database ID with `gh api repos/REFFIXX/MilkUI/issues/CHILD_NUMBER --jq .id`, and attach it with `gh api --method POST repos/REFFIXX/MilkUI/issues/PARENT_NUMBER/sub_issues -F sub_issue_id=CHILD_DATABASE_ID`. Verify the child under the parent and check the expected board with `gh project item-list`. The label-based auto-add workflow should place the issue on the right board once configured. Verify where it lands. Use manual Project placement for backfill or recovery, and reconcile extra memberships if a rule adds it to another board.
+Replace the placeholders with the actual owner, issue number, or issue body file. To attach an existing issue to a parent, use `gh issue edit CHILD_NUMBER --parent PARENT_NUMBER`. The `--parent`, `--type`, and `--url` options need a recent `gh`. If an option is missing, update `gh`. The label puts the issue on its board. Verify where it lands with `gh project item-list`, because `projectItems` from `gh issue view` can name boards that do not show the issue. Use manual Project placement for backfill or recovery, and reconcile extra memberships if a rule adds it to another board.
 
 ## From idea to implementation
 
@@ -30,6 +46,16 @@ Replace the placeholders with the actual owner, issue number, or issue body file
 2. **Shape larger work in public.** Keep the overview, scope, decisions, acceptance criteria, and proposed breakdown on the parent. Add native sub-issues for discovery or design work that someone can pick up. Once implementation is agreed, update the parent, remove `future-idea` if present, and create or refine implementation sub-issues. Keep each child independently actionable with an owner and a way to verify it. Use the repo that owns the change and link work across repos when appropriate. The parent can remain the same issue as it moves from idea to delivery.
 3. **Reflect meaningful changes as they happen.** When local work starts, is blocked, enters review, or completes, update the relevant issue and check that the Project reflects the change. Where status sync is unavailable, update the issue and the board. Record blockers and the next step on the issue. Link PRs and test evidence as they become available. When using subagents, give them the issue or sub-issue URL and fold their findings back into it. Keep the human as the accountable owner.
 4. **Finish or hand off.** Use a closing keyword on a PR only when its merge completes the linked issue. Close a parent or a release when its own criteria are met. When resuming, read the parent, children, linked PRs, and current CI. Record verified lessons and reusable technical guidance in repository docs and link to them from the issue.
+
+## Triage public reports
+
+The issue forms set the type and the `board:triage` label. An issue that comes from the API or from an old link has no label, so it is on no board. Look for these issues regularly:
+
+```sh
+gh issue list --repo REFFIXX/MilkUI --search "no:label"
+```
+
+For each one, set the type and the label. If the report is not clear, ask only for the missing details from [CONTRIBUTING.md](../CONTRIBUTING.md#report-a-bug). Assign a person when that person starts the work.
 
 ## Classify and route
 
