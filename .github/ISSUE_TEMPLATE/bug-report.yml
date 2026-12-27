@@ -1,32 +1,95 @@
 name: Bug report
-description: Report a problem with MilkUI
+description: Something in MilkUI does not work on your OpenWrt router
 type: Bug
 labels:
   - bug
   - "board:triage"
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Write one report for each problem. The [contribution guide](https://github.com/REFFIXX/MilkUI/blob/main/CONTRIBUTING.md#report-a-bug) shows an example of a useful report.
+
+        **This report is public.** Remove passwords, keys, tokens, Wi-Fi names, and public IP addresses.
+  - type: input
+    id: router
+    attributes:
+      label: Router model
+      description: See System → About This Router.
+      placeholder: "GL.iNet GL-MT3600BE"
+    validations:
+      required: true
+  - type: input
+    id: openwrt
+    attributes:
+      label: OpenWrt version
+      description: See System → About This Router. Tell us if it is a snapshot or a community build.
+      placeholder: "25.12.5"
+    validations:
+      required: true
   - type: input
     id: versions
     attributes:
-      label: Router and software versions
-      description: Include the router model, OpenWrt version and MilkUI package version.
+      label: MilkUI version
+      description: See System → Upgrade, or run "apk list -I milkui" on the router. If the install failed, write "not installed".
+      placeholder: "0.1.0-beta3"
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How do you use MilkUI?
+      options:
+        - It replaces LuCI
+        - It is next to LuCI
+        - The install did not finish
+        - I do not know
     validations:
       required: true
   - type: textarea
     id: reproduce
     attributes:
       label: Steps to reproduce
-      description: Include the relevant settings and what you did before the problem.
+      description: Write each click and each value. Include the settings that are different from the defaults.
+      placeholder: |
+        1. Open the page ...
+        2. Set ... to ...
+        3. Save
     validations:
       required: true
   - type: textarea
-    id: result
+    id: actual
     attributes:
-      label: Actual and expected behavior
+      label: What happened?
+      description: Copy the exact error text. Tell us if it occurs each time or only sometimes.
     validations:
       required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: If LuCI shows a different result, tell us.
+    validations:
+      required: true
+  - type: textarea
+    id: changes
+    attributes:
+      label: Did it work before? What changed?
+      description: For example, an upgrade of MilkUI or OpenWrt, a new setting, or a package that you installed yourself.
   - type: textarea
     id: diagnostics
     attributes:
-      label: Relevant logs or screenshots
-      description: Remove passwords, tokens, keys, and private information before posting.
+      label: Logs, report, and screenshots
+      description: >-
+        For network problems, attach the file from Speed & Latency → Network Diagnostics → Download redacted report.
+        For other problems, copy the related lines from System → Logs. For install problems, copy all of the installer output.
+        Read them before you post.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: I searched the open and closed issues.
+          required: true
+        - label: I removed private data from the text, the files, and the screenshots.
+          required: true

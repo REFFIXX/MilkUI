@@ -1,0 +1,12 @@
+---
+blank_issues_enabled: true
+contact_links:
+  - name: Question or help with your setup
+    url: https://github.com/REFFIXX/MilkUI/discussions/categories/q-a
+    about: Ask here if you are not sure that it is a bug.
+  - name: MilkFlint4 firmware on a Flint 4
+    url: https://github.com/REFFIXX/MilkFlint4/issues
+    about: Report problems with the Flint 4 firmware there.
+  - name: MilkFlint2 firmware on a Flint 2
+    url: https://github.com/REFFIXX/MilkFlint2/issues
+    about: Report problems with the Flint 2 firmware there.
