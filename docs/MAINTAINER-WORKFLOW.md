@@ -6,9 +6,13 @@ This repository distributes the MilkUI beta. The package builder and shared impl
 
 Boards are [Bug tracker](https://github.com/users/REFFIXX/projects/9), [Team planning](https://github.com/users/REFFIXX/projects/7), and [Release](https://github.com/users/REFFIXX/projects/8).
 
-## Use GitHub CLI for tasks and Projects
+## Make work visible before code is ready
 
-Use [`gh issue`](https://cli.github.com/manual/gh_issue) to search, read, create, assign, edit and hand off work. Use [`gh project`](https://cli.github.com/manual/gh_project) to inspect boards and verify routing. Check the active login with `gh auth status --hostname github.com` before writing. If Project commands report a missing scope, tell the human that Projects write access requires the `project` scope and that they can grant it with `gh auth refresh --hostname github.com --scopes project`. If `gh` is missing, propose [installing GitHub CLI](https://cli.github.com/) to the human and mention that same scope. If you cannot access the tracker, surface the blocker and give the human the issue text and routing details so they can record the work.
+GitHub Issues hold enough context for another maintainer or agent to understand the goal, offer help, and resume work. Keep the overall plan, decisions, owner, next step, and material progress there. Agents can keep granular checklists, scratch notes, and subagent coordination in their own tools.
+
+## Tools that help
+
+Prefer [`gh issue`](https://cli.github.com/manual/gh_issue) for issues and [`gh project`](https://cli.github.com/manual/gh_project) for checking board placement. GitHub's web interface or another authorized integration can maintain the same records. Before writing with `gh`, check the active login with `gh auth status --hostname github.com`. If it lacks the Projects scope, suggest `gh auth refresh --hostname github.com --scopes project` to the human. If `gh` is missing, suggest [installing GitHub CLI](https://cli.github.com/) and mention the `project` scope. If access is unavailable, give the maintainer the issue text, suggested owner, and routing details so the work can still be recorded.
 
 ```sh
 gh issue list --repo REFFIXX/MilkUI --assignee MAINTAINER_LOGIN
@@ -18,24 +22,24 @@ gh issue create --repo REFFIXX/MilkUI --type Task --label board:planning \
 gh project item-list 7 --owner REFFIXX --format json
 ```
 
-Replace the placeholders with the actual owner, issue number, or issue body file. For a native sub-issue, create and label the child, get its numeric database ID with `gh api repos/REFFIXX/MilkUI/issues/CHILD_NUMBER --jq .id`, and attach it with `gh api --method POST repos/REFFIXX/MilkUI/issues/PARENT_NUMBER/sub_issues -F sub_issue_id=CHILD_DATABASE_ID`. Verify the child under the parent and check the expected board with `gh project item-list`. The configured label-based auto-add workflow picks up the issue. Use manual Project placement for backfill or recovery when the expected item is missing.
+Replace the placeholders with the actual owner, issue number, or issue body file. For a native sub-issue, create and label the child, get its numeric database ID with `gh api repos/REFFIXX/MilkUI/issues/CHILD_NUMBER --jq .id`, and attach it with `gh api --method POST repos/REFFIXX/MilkUI/issues/PARENT_NUMBER/sub_issues -F sub_issue_id=CHILD_DATABASE_ID`. Verify the child under the parent and check the expected board with `gh project item-list`. The label-based auto-add workflow should place the issue on the right board once configured. Verify where it lands. Use manual Project placement for backfill or recovery, and reconcile extra memberships if a rule adds it to another board.
 
-## Start and hand off work
+## From idea to implementation
 
-1. Search the canonical repository for an existing issue before opening one. Reuse it if it covers the requested goal. Otherwise create an issue before implementation, with the problem, intended outcome, and how to verify it. Set its type, routing label, and one accountable human assignee. Use the maintainer who delegated the work or the owner they name. Check the actual GitHub login rather than inferring it from a local commit identity.
-2. Keep a small change in one issue. For multiple independently deliverable pieces, keep the full plan, decisions, and acceptance criteria on the parent issue. Put task-specific details on the relevant native sub-issue. Give each child its own scope, verification, type, label, and human owner. Use the repo where the change belongs. Link related issues across repos if they concern separate deliverables. Local task tracking and subagents can help execute the work.
-3. When resuming, start from the human's assigned issues, read the parent and children, and check linked PRs and current CI. Record decisions, blockers, the next action, and test evidence on the relevant issue. Use a closing keyword on a PR only when merging it completes that issue. Close the parent or release when its own acceptance criteria are met.
-4. Write verified, reusable lessons and technical constraints in repository docs and link them from the issue where they were learned. Keep active work and handoffs in GitHub Issues.
+1. **Open or find the issue early.** Search the canonical repository first. For a small task, one issue with the intended outcome and a way to verify it is enough. Set its type and routing label, assign the human responsible, and confirm it appears on the relevant board. A feature that needs exploration can start as a Feature with `future-idea` and `board:planning`. Describe the opportunity and open questions. Keep it in Backlog while it remains uncommitted. If assigning a planning owner advances its status automatically, restore Backlog to reflect that decision.
+2. **Shape larger work in public.** Keep the overview, scope, decisions, acceptance criteria, and proposed breakdown on the parent. Add native sub-issues for discovery or design work that someone can pick up. Once implementation is agreed, update the parent, remove `future-idea` if present, and create or refine implementation sub-issues. Keep each child independently actionable with an owner and a way to verify it. Use the repo that owns the change and link work across repos when appropriate. The parent can remain the same issue as it moves from idea to delivery.
+3. **Reflect meaningful changes as they happen.** When local work starts, is blocked, enters review, or completes, update the relevant issue and check that the Project reflects the change. Where status sync is unavailable, update the issue and the board. Record blockers and the next step on the issue. Link PRs and test evidence as they become available. When using subagents, give them the issue or sub-issue URL and fold their findings back into it. Keep the human as the accountable owner.
+4. **Finish or hand off.** Use a closing keyword on a PR only when its merge completes the linked issue. Close a parent or a release when its own criteria are met. When resuming, read the parent, children, linked PRs, and current CI. Record verified lessons and reusable technical guidance in repository docs and link to them from the issue.
 
 ## Classify and route
 
 | Type and scope | Routing label | Board |
 | --- | --- | --- |
 | Bug, public feature request, or small Task | `board:triage` | Bug tracker |
-| Larger Feature or its implementation Task | `board:planning` | Team planning |
+| Future idea, larger Feature, or its planning or implementation Task | `board:planning` | Team planning |
 | Release coordination, release Task, or an explicitly shortlisted Feature | `board:release` | Release |
 
-Use GitHub's existing **Bug**, **Feature**, and **Task** types. Use **Release** for version coordination once the account owner enables it. Until then use **Task** for the release issue. Keep one primary routing label by default. A selected feature can also carry `board:release` while it still belongs on Planning. Add a milestone when a maintainer agrees on the target version. Parent links do not route children. Give each child its own appropriate label.
+Use GitHub's existing **Bug**, **Feature**, and **Task** types. The `future-idea` label marks an uncommitted Feature and can be used in a saved view. Use **Release** for version coordination once the account owner enables it. Until then use **Task** for the release issue. Keep one primary routing label by default. A selected feature can also carry `board:release` while it still belongs on Planning. Add a milestone when a maintainer agrees on the target version. Parent links do not route children. Give each child its own appropriate label.
 
 ## Set up and verify Projects
 

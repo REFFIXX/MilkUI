@@ -4,7 +4,7 @@ MilkUI is an installable UI and backend package for supported stock OpenWrt. Thi
 
 ## Maintainer-directed work
 
-Use [GitHub CLI issues](https://cli.github.com/manual/gh_issue) and [projects](https://cli.github.com/manual/gh_project) for maintainer task tracking. Keep the full plan on the issue and use native sub-issues for separately actionable work. Follow the [maintainer workflow](docs/MAINTAINER-WORKFLOW.md). Reuse or open the GitHub issue before implementing, set its type and routing label, and assign it to the directing human maintainer or their named owner. Use native sub-issues for larger work. Record handoffs and verification on issues. This applies to maintainer-directed implementation. Public contributions and read-only or proposal-only work carry no issue requirement.
+Make work visible early so another maintainer or agent can follow or resume it. Open or reuse a GitHub issue, assign the responsible human, and verify it appears on the relevant Project. Keep the overall plan and meaningful progress there, with native sub-issues for work others could pick up. Prefer the GitHub CLI when available. See the [maintainer workflow](docs/MAINTAINER-WORKFLOW.md) for planning, routing, handoffs, and tooling. Read-only reviews, proposals, and outside contributions can proceed without creating tracking issues.
 
 ## Distribution
 
