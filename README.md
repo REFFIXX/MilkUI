@@ -108,6 +108,16 @@ It looks at your router first. When it does not fit, it says why and changes not
   </tr>
   <tr>
     <td valign="top">
+      <p><b>🏨 Internet from another Wi-Fi</b><br>
+      The Wi-Fi of a hotel or a phone as your internet, or as the backup for the cable. Your own Wi-Fi stays on.</p>
+    </td>
+    <td valign="top">
+      <p><b>🧸 A network for each kind of device</b><br>
+      Up to eight guest and IoT networks, each on its own. One cable takes them to a switch or another access point.</p>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
       <p><b>🌱 Easy for beginners, open for experts</b><br>
       Clear words first, and a <b>Why?</b> where a choice matters. LuCI stays right there when you want it.</p>
     </td>
