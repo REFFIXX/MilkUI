@@ -5,7 +5,7 @@
 # package manager. LuCI stays on the router. To remove it: apk del milkui
 # Without questions: add  sh replace  or  sh beside  at the end.
 SOURCE='https://raw.githubusercontent.com/REFFIXX/MilkUI/apk'
-NEED=2894
+NEED=2906
 
 say() { printf '%s\n' "$*"; }
 stop() {
