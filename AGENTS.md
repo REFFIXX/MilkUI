@@ -4,7 +4,7 @@ MilkUI is an installable UI and backend package for supported stock OpenWrt. Thi
 
 ## Maintainer-directed work
 
-Follow the [maintainer workflow](docs/MAINTAINER-WORKFLOW.md). Reuse or open the GitHub issue before implementing, set its type and routing label, and assign it to the directing human maintainer or their named owner. Use native sub-issues for larger work. Record handoffs and verification on issues. This applies to maintainer-directed implementation. Public contributions and read-only or proposal-only work carry no issue requirement.
+Use [GitHub CLI issues](https://cli.github.com/manual/gh_issue) and [projects](https://cli.github.com/manual/gh_project) for maintainer task tracking. Keep the full plan on the issue and use native sub-issues for separately actionable work. Follow the [maintainer workflow](docs/MAINTAINER-WORKFLOW.md). Reuse or open the GitHub issue before implementing, set its type and routing label, and assign it to the directing human maintainer or their named owner. Use native sub-issues for larger work. Record handoffs and verification on issues. This applies to maintainer-directed implementation. Public contributions and read-only or proposal-only work carry no issue requirement.
 
 ## Distribution
 
