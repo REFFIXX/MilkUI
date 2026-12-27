@@ -1,0 +1,21 @@
+name: Feature request
+description: Suggest an improvement
+type: Feature
+labels:
+  - enhancement
+  - "board:triage"
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: Describe the problem and how the improvement would help.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired behavior
+      description: Include your router model and software version if relevant.
+    validations:
+      required: true
