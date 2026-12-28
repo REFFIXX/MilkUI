@@ -5,7 +5,7 @@
 # package manager. LuCI stays on the router. To remove it: apk del milkui
 # Without questions: add  sh replace  or  sh beside  at the end.
 SOURCE='https://raw.githubusercontent.com/REFFIXX/MilkUI/apk'
-NEED=2906
+NEED=2946
 
 say() { printf '%s\n' "$*"; }
 stop() {
@@ -82,7 +82,7 @@ main() {
 	say "$SOURCE/packages.adb" >"$list"
 	say 'Getting the list of packages...'
 	log=/tmp/milkui-install.log
-	apk update >"$log" 2>&1
+	apk --wait 120 update >"$log" 2>&1
 	apk search -e milkui 2>/dev/null | grep -q . ||
 		give_up 'its source does not answer.' "Is the router online, and is its clock right? It says: $(date). More in $log"
 	say 'Installing...'
@@ -91,8 +91,9 @@ main() {
 	trap '' HUP INT PIPE
 	trap - TERM
 	# what is there already stays as it is: only packages that are missing come with it
-	apk add milkui >"$log" 2>&1 || { cat "$log" >&2; give_up 'the package manager said no (see above). Nothing of your settings has changed.'; }
-	[ -z "$now" ] || apk upgrade milkui >>"$log" 2>&1
+	# another program can use the package manager just now, as after a start
+	apk --wait 120 add milkui >"$log" 2>&1 || { cat "$log" >&2; give_up 'the package manager said no (see above). Nothing of your settings has changed.'; }
+	[ -z "$now" ] || apk --wait 120 upgrade milkui >>"$log" 2>&1
 	rm -f "$log"
 
 	# 4. the start page
@@ -107,6 +108,8 @@ main() {
 	where=/
 	[ "$choice" = replace ] || where=/milkui/
 	say '' "Done. Open http://${address:-the address of the router}$where and log in with the password of the router."
+	[ "$choice" = beside ] || uci -q get uhttpd.main.ucode_prefix | grep -q luci-closed ||
+		say 'LuCI stays open too, at /cgi-bin/luci/: the web server of this OpenWrt is too old to close it. The newest OpenWrt can.'
 	grep -q '^root:[^:*!x]' /etc/shadow 2>/dev/null || say 'The router has no password yet. MilkUI helps you to set one.'
 	say 'To remove it: apk del milkui' ''
 }
