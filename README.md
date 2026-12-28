@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> **MilkUI is now [LinkUI](https://github.com/REFFIXX/LinkUI).** The same UI for every router with OpenWrt, with a more professional name and look. You have MilkUI? Open **System → Upgrade** and press the button: your settings and your theme stay. New here? Start at [LinkUI](https://github.com/REFFIXX/LinkUI#readme). Everything here stays online.
+
 <p align="center">
   <img src="media/banner.svg" width="100%" alt="MilkUI. Complete UI for OpenWRT - Smooth, Milky and Amazing. Now in beta.">
 </p>
