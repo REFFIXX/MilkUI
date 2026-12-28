@@ -93,7 +93,7 @@ It looks at your router first. When it does not fit, it says why and changes not
     </td>
     <td valign="top">
       <p><b>🔒 Privacy without a manual</b><br>
-      VPN, ad blocking, and secure DNS, set up from pages a human can read.</p>
+      VPN, ad blocking, and secure DNS, set up from pages a human can read. The firewall log shows who knocks, and from which country.</p>
     </td>
   </tr>
   <tr>
