@@ -109,7 +109,7 @@ It looks at your router first. When it does not fit, it says why and changes not
   <tr>
     <td valign="top">
       <p><b>🏨 Internet from another Wi-Fi</b><br>
-      The Wi-Fi of a hotel or a phone as your internet, or as the backup for the cable. Your own Wi-Fi stays on.</p>
+      The Wi-Fi of a hotel or a phone as your internet, or as the backup for the cable. Does the hotel want a login? One press takes you there. Your own Wi-Fi stays on.</p>
     </td>
     <td valign="top">
       <p><b>🧸 A network for each kind of device</b><br>
