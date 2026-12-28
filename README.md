@@ -1,1 +1,1 @@
-The source of the MilkUI package for OpenWrt. How to install it: https://github.com/REFFIXX/MilkUI
+The source of the LinkUI package for OpenWrt. How to install it: https://github.com/REFFIXX/LinkUI

@@ -1,15 +1,15 @@
 #!/bin/sh
-# MilkUI on your own OpenWrt:
-#   sh -c "$(wget -qO- https://raw.githubusercontent.com/REFFIXX/MilkUI/apk/install.sh)"
+# LinkUI on your own OpenWrt:
+#   sh -c "$(wget -qO- https://raw.githubusercontent.com/REFFIXX/LinkUI/apk/install.sh)"
 # It looks at the router first, asks one question, and installs one package with OpenWrt's own
 # package manager. LuCI stays on the router. To remove it: apk del milkui
 # Without questions: add  sh replace  or  sh beside  at the end.
-SOURCE='https://raw.githubusercontent.com/REFFIXX/MilkUI/apk'
-NEED=2966
+SOURCE='https://raw.githubusercontent.com/REFFIXX/LinkUI/apk'
+NEED=3008
 
 say() { printf '%s\n' "$*"; }
 stop() {
-	printf '\nMilkUI is not installed: %s\n' "$1" >&2
+	printf '\nLinkUI is not installed: %s\n' "$1" >&2
 	[ -z "$2" ] || printf '%s\n' "$2" >&2
 	exit 1
 }
@@ -22,26 +22,26 @@ main() {
 	[ -r /etc/openwrt_release ] || stop 'this is not OpenWrt.'
 	. /etc/openwrt_release
 	[ "$(id -u)" = 0 ] || stop 'log in as root first.'
-	case $DISTRIB_ID in Milk*) stop "this router has $DISTRIB_ID, and that has it already." ;; esac
+	case $DISTRIB_ID in Milk* | LinkWRT*) stop "this router has $DISTRIB_ID, and that has it already." ;; esac
 	case $DISTRIB_RELEASE in
 		SNAPSHOT*) ;;
 		[0-9]*.[0-9]*)
 			major=${DISTRIB_RELEASE%%.*} minor=${DISTRIB_RELEASE#*.}
 			minor=${minor%%[!0-9]*}
 			[ "$major" -gt 25 ] || { [ "$major" = 25 ] && [ "${minor#0}" -ge 12 ]; } ||
-				stop "this router has OpenWrt $DISTRIB_RELEASE." 'MilkUI needs OpenWrt 25.12 or newer: https://openwrt.org/toh/start' ;;
+				stop "this router has OpenWrt $DISTRIB_RELEASE." 'LinkUI needs OpenWrt 25.12 or newer: https://openwrt.org/toh/start' ;;
 		*) stop "OpenWrt \"$DISTRIB_RELEASE\" is not known here." ;;
 	esac
-	command -v apk >/dev/null || stop 'this OpenWrt has no apk.' 'MilkUI needs OpenWrt 25.12 or newer.'
+	command -v apk >/dev/null || stop 'this OpenWrt has no apk.' 'LinkUI needs OpenWrt 25.12 or newer.'
 	if command -v swconfig >/dev/null && [ -n "$(swconfig list 2>/dev/null)" ]; then
-		stop 'the switch of this router uses the old swconfig driver.' 'MilkUI works with routers that use DSA.'
+		stop 'the switch of this router uses the old swconfig driver.' 'LinkUI works with routers that use DSA.'
 	fi
 	memory=$(($(sed -n 's/^MemTotal: *\([0-9]*\).*/\1/p' /proc/meminfo) / 1024))
 	[ "$memory" -ge 100 ] || stop "the router has $memory MB of memory." 'It needs 128 MB.'
 	room=$(df -k /etc | awk 'END { print $(NF-2) }')
 	[ -e /usr/share/milkui/addon ] || [ "$room" -ge "$NEED" ] || stop "there is $((room / 1024)) MB free on the router, and it needs $((NEED / 1024)) MB."
 	model=$(cat /tmp/sysinfo/model 2>/dev/null)
-	say '' "MilkUI on ${model:-this router}, OpenWrt $DISTRIB_RELEASE" ''
+	say '' "LinkUI on ${model:-this router}, OpenWrt $DISTRIB_RELEASE" ''
 
 	# 2. the one question
 	now=$(uci -q get milkui.luci.start)
@@ -49,9 +49,9 @@ main() {
 		[ "$now" = luci ] && choice=beside || choice=replace
 	elif [ -z "$choice" ]; then
 		say 'How do you want it?' '' \
-			'  1  Replace LuCI (suggested). The address of the router opens MilkUI.' \
+			'  1  Replace LuCI (suggested). The address of the router opens LinkUI.' \
 			'     LuCI stays on the router, and opens again under LuCI Access.' \
-			'  2  Next to LuCI. All stays as it is, and MilkUI is at /milkui/.' ''
+			'  2  Next to LuCI. All stays as it is, and LinkUI is at /milkui/.' ''
 		# the script itself can be the input (wget | sh), so the answer is read from the terminal
 		( : </dev/tty ) 2>/dev/null || stop 'nobody can answer the question here.' "Add your choice at the end: sh replace  or  sh beside"
 		while :; do
@@ -110,7 +110,7 @@ main() {
 	say '' "Done. Open http://${address:-the address of the router}$where and log in with the password of the router."
 	[ "$choice" = beside ] || uci -q get uhttpd.main.ucode_prefix | grep -q luci-closed ||
 		say 'LuCI stays open too, at /cgi-bin/luci/: the web server of this OpenWrt is too old to close it. The newest OpenWrt can.'
-	grep -q '^root:[^:*!x]' /etc/shadow 2>/dev/null || say 'The router has no password yet. MilkUI helps you to set one.'
+	grep -q '^root:[^:*!x]' /etc/shadow 2>/dev/null || say 'The router has no password yet. LinkUI helps you to set one.'
 	say 'To remove it: apk del milkui' ''
 }
 
